@@ -256,11 +256,12 @@ input:not([type="range"]) {
   min-height: 90px;
   padding: 14px;
   border-radius: 8px;
-  background: #667487;
+  background: #606d80;
 }
 
 .summary-card:nth-child(2) {
-  background: #7c899b;
+  background: #8997aa;
+  color: #172436;
 }
 
 .summary-card:nth-child(3) {
