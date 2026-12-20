@@ -64,6 +64,17 @@ h3 {
   line-height: 1.5;
 }
 
+.calculation-error {
+  margin-top: 12px;
+  color: #ffd3cf;
+  font-size: 0.9rem;
+}
+
+[aria-invalid="true"] {
+  outline: 2px solid #ffaaa3;
+  outline-offset: 2px;
+}
+
 .dashboard {
   display: grid;
   grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
@@ -180,6 +191,7 @@ input:not([type="range"]) {
   margin-top: 7px;
   font-size: 1.8rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .response-rates {

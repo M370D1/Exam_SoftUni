@@ -6,6 +6,7 @@
   <meta name="description" content="Plan your sales campaign with LeadPredictor.">
   <title>LeadPredictor</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -46,18 +47,20 @@
 
       <div>
         <label for="total-revenue">Total revenue</label>
-        <input id="total-revenue" name="total-revenue" type="number" min="0" step="0.01" value="10000">
+        <input id="total-revenue" name="total-revenue" type="number" min="0" step="0.01" value="10000" required aria-describedby="calculation-error">
       </div>
 
       <div>
         <label for="average-order-value">Average order value</label>
-        <input id="average-order-value" name="average-order-value" type="number" min="0.01" step="0.01" value="1000">
+        <input id="average-order-value" name="average-order-value" type="number" min="0.01" step="0.01" value="1000" required aria-describedby="calculation-error">
       </div>
     </aside>
 
     <section class="forecast" aria-labelledby="results-heading">
       <h2 id="results-heading">Campaign forecast</h2>
-      <p class="preview-notice">This is a layout preview. Settings, calculations, and the campaign chart will be added in later steps.</p>
+      <p class="preview-notice">Language, currency, campaign dates, and the chart will be added in later steps.</p>
+      <p id="calculation-error" class="calculation-error" role="alert" hidden></p>
+      <noscript><p class="calculation-error">Enable JavaScript to calculate the forecast.</p></noscript>
 
       <div class="forecast-overview panel">
         <section class="chart" aria-labelledby="chart-heading">
@@ -88,13 +91,13 @@
         <h3 id="response-rates-heading">Response rates</h3>
         <div>
           <label for="lead-response-rate">Lead response rate</label>
-          <input id="lead-response-rate" name="lead-response-rate" type="range" min="0" max="100" value="40">
-          <output for="lead-response-rate">—</output>
+          <input id="lead-response-rate" name="lead-response-rate" type="range" min="0" max="100" value="40" aria-describedby="calculation-error">
+          <output id="lead-rate-output" for="lead-response-rate">40%</output>
         </div>
         <div>
           <label for="prospect-response-rate">Prospect response rate</label>
-          <input id="prospect-response-rate" name="prospect-response-rate" type="range" min="0" max="100" value="20">
-          <output for="prospect-response-rate">—</output>
+          <input id="prospect-response-rate" name="prospect-response-rate" type="range" min="0" max="100" value="20" aria-describedby="calculation-error">
+          <output id="prospect-rate-output" for="prospect-response-rate">20%</output>
         </div>
       </section>
     </section>
