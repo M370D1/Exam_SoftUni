@@ -61,14 +61,20 @@
 
     <section class="forecast" aria-labelledby="results-heading">
       <h2 id="results-heading" data-i18n="forecast">Campaign forecast</h2>
-      <p class="preview-notice" data-i18n="chartNotice">The campaign chart will be added in a later step.</p>
+      <p class="preview-notice" data-i18n="chartNotice">The chart illustrates a cumulative target distributed evenly over the campaign days.</p>
       <p id="calculation-error" class="calculation-error" role="alert" hidden></p>
       <noscript><p class="calculation-error">Enable JavaScript to calculate the forecast.</p></noscript>
 
       <div class="forecast-overview panel">
         <section class="chart" aria-labelledby="chart-heading">
           <h3 id="chart-heading" data-i18n="monthlyForecast">Monthly forecast</h3>
-          <p data-i18n="chartSoon">Chart coming soon.</p>
+          <ul class="chart-legend">
+            <li><span class="legend-swatch legend-prospects" aria-hidden="true"></span><span data-i18n="prospects">Prospects</span></li>
+            <li><span class="legend-swatch legend-leads" aria-hidden="true"></span><span data-i18n="leads">Leads</span></li>
+            <li><span class="legend-swatch legend-customers" aria-hidden="true"></span><span data-i18n="customers">Customers</span></li>
+          </ul>
+          <p id="chart-status" class="chart-status" role="status">Choose both dates to see the chart.</p>
+          <ol id="chart-rows" class="chart-rows" aria-labelledby="chart-heading"></ol>
         </section>
 
         <section class="summary" aria-labelledby="summary-heading">
