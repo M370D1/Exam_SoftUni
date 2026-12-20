@@ -12,6 +12,7 @@ const translations = {
     currencyHint: "Changing currency does not convert the amounts.",
     campaignStart: "Campaign start",
     campaignEnd: "Campaign end",
+    datePlaceholder: "Select date",
     totalRevenue: "Total revenue",
     averageOrder: "Average order value",
     forecast: "Campaign forecast",
@@ -49,6 +50,7 @@ const translations = {
     currencyHint: "Смяната на валутата не превалутира сумите.",
     campaignStart: "Начало на кампанията",
     campaignEnd: "Край на кампанията",
+    datePlaceholder: "Изберете дата",
     totalRevenue: "Целеви оборот",
     averageOrder: "Средна стойност на поръчката",
     forecast: "Прогноза за кампанията",
@@ -109,7 +111,10 @@ function getMonthCount(start, end) {
 function updateDates() {
   const text = translations[languageInput.value];
   const dateInputs = [startInput, endInput];
-  dateInputs.forEach((input) => input.removeAttribute("aria-invalid"));
+  dateInputs.forEach((input) => {
+    input.removeAttribute("aria-invalid");
+    input.nextElementSibling.hidden = Boolean(input.value) || input.validity.badInput;
+  });
   dateError.hidden = true;
   dateError.textContent = "";
   campaignPeriod.textContent = "";
@@ -299,7 +304,10 @@ function updateForecast() {
 }
 
 inputs.forEach((input) => input.addEventListener("input", updateForecast));
-[startInput, endInput].forEach((input) => input.addEventListener("input", updateDates));
+[startInput, endInput].forEach((input) => {
+  input.addEventListener("input", updateDates);
+  input.addEventListener("blur", updateDates);
+});
 languageInput.addEventListener("change", updateSettings);
 currencyInput.addEventListener("change", updateSettings);
 updateSettings();

@@ -38,12 +38,18 @@
 
       <div>
         <label for="campaign-start" data-i18n="campaignStart">Campaign start</label>
-        <input id="campaign-start" name="campaign-start" type="date" aria-describedby="date-error campaign-period">
+        <div class="date-control">
+          <input id="campaign-start" name="campaign-start" type="date" aria-describedby="date-error campaign-period">
+          <span class="date-placeholder" data-i18n="datePlaceholder" aria-hidden="true" hidden>Select date</span>
+        </div>
       </div>
 
       <div>
         <label for="campaign-end" data-i18n="campaignEnd">Campaign end</label>
-        <input id="campaign-end" name="campaign-end" type="date" aria-describedby="date-error campaign-period">
+        <div class="date-control">
+          <input id="campaign-end" name="campaign-end" type="date" aria-describedby="date-error campaign-period">
+          <span class="date-placeholder" data-i18n="datePlaceholder" aria-hidden="true" hidden>Select date</span>
+        </div>
         <p id="date-error" class="calculation-error" role="alert" hidden></p>
         <p id="campaign-period" class="field-hint" aria-live="polite"></p>
       </div>
