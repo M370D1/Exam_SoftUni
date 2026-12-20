@@ -15,9 +15,11 @@ const translations = {
     totalRevenue: "Total revenue",
     averageOrder: "Average order value",
     forecast: "Campaign forecast",
-    chartNotice: "The campaign chart will be added in a later step.",
+    chartNotice: "The chart illustrates a cumulative target distributed evenly over the campaign days.",
     monthlyForecast: "Monthly forecast",
-    chartSoon: "Chart coming soon.",
+    chartMissing: "Choose both dates to see the chart.",
+    chartInvalidDates: "Correct the campaign dates to see the chart.",
+    chartInvalidForecast: "Correct the calculation inputs to see the chart.",
     results: "Results",
     prospects: "Prospects",
     leads: "Leads",
@@ -33,6 +35,7 @@ const translations = {
     dateMissing: "Enter both a start and an end date.",
     dateInvalid: "Enter valid campaign dates.",
     dateOrder: "The end date must not be before the start date.",
+    dateLimit: "The campaign can span at most 60 calendar months.",
     period: "Campaign period",
   },
   bg: {
@@ -49,9 +52,11 @@ const translations = {
     totalRevenue: "Целеви оборот",
     averageOrder: "Средна стойност на поръчката",
     forecast: "Прогноза за кампанията",
-    chartNotice: "Графиката на кампанията ще бъде добавена на следващ етап.",
+    chartNotice: "Графиката показва илюстративна натрупана цел, разпределена равномерно по дните на кампанията.",
     monthlyForecast: "Месечна прогноза",
-    chartSoon: "Графиката предстои.",
+    chartMissing: "Изберете двете дати, за да видите графиката.",
+    chartInvalidDates: "Коригирайте датите на кампанията, за да видите графиката.",
+    chartInvalidForecast: "Коригирайте входните стойности, за да видите графиката.",
     results: "Резултати",
     prospects: "Контакти",
     leads: "Потенциални клиенти",
@@ -67,6 +72,7 @@ const translations = {
     dateMissing: "Въведете начална и крайна дата.",
     dateInvalid: "Въведете валидни дати на кампанията.",
     dateOrder: "Крайната дата не може да е преди началната.",
+    dateLimit: "Кампанията може да обхваща най-много 60 календарни месеца.",
     period: "Период на кампанията",
   },
 };
@@ -77,6 +83,8 @@ const startInput = document.getElementById("campaign-start");
 const endInput = document.getElementById("campaign-end");
 const dateError = document.getElementById("date-error");
 const campaignPeriod = document.getElementById("campaign-period");
+const chartStatus = document.getElementById("chart-status");
+const chartRows = document.getElementById("chart-rows");
 const revenueInput = document.getElementById("total-revenue");
 const orderValueInput = document.getElementById("average-order-value");
 const leadRateInput = document.getElementById("lead-response-rate");
@@ -89,6 +97,14 @@ const prospectsOutput = document.getElementById("prospects-result");
 const errorOutput = document.getElementById("calculation-error");
 const inputs = [revenueInput, orderValueInput, leadRateInput, prospectRateInput];
 const results = [customersOutput, leadsOutput, prospectsOutput];
+const dayMilliseconds = 24 * 60 * 60 * 1000;
+const maxChartMonths = 60;
+let forecastValues = null;
+
+function getMonthCount(start, end) {
+  return (end.getUTCFullYear() - start.getUTCFullYear()) * 12
+    + end.getUTCMonth() - start.getUTCMonth() + 1;
+}
 
 function updateDates() {
   const text = translations[languageInput.value];
@@ -114,6 +130,9 @@ function updateDates() {
   } else if (endInput.valueAsNumber < startInput.valueAsNumber) {
     endInput.setAttribute("aria-invalid", "true");
     dateError.textContent = text.dateOrder;
+  } else if (getMonthCount(new Date(startInput.valueAsNumber), new Date(endInput.valueAsNumber)) > maxChartMonths) {
+    endInput.setAttribute("aria-invalid", "true");
+    dateError.textContent = text.dateLimit;
   } else {
     const locale = languageInput.value === "bg" ? "bg-BG" : "en-US";
     const formatter = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
@@ -123,6 +142,7 @@ function updateDates() {
   }
 
   dateError.hidden = !dateError.textContent;
+  updateChart();
 }
 
 function updateSettings() {
@@ -150,6 +170,80 @@ function parseAmount(input) {
 
 function divideRoundingUp(numerator, denominator) {
   return (numerator + denominator - 1n) / denominator;
+}
+
+function updateChart() {
+  const text = translations[languageInput.value];
+  chartRows.replaceChildren();
+  chartStatus.hidden = false;
+
+  if (!dateError.hidden) {
+    chartStatus.textContent = text.chartInvalidDates;
+    return;
+  }
+  if (!startInput.value || !endInput.value) {
+    chartStatus.textContent = text.chartMissing;
+    return;
+  }
+  if (!forecastValues) {
+    chartStatus.textContent = text.chartInvalidForecast;
+    return;
+  }
+
+  chartStatus.hidden = true;
+  chartStatus.textContent = "";
+  const locale = languageInput.value === "bg" ? "bg-BG" : "en-US";
+  const monthFormatter = new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" });
+  const numberFormatter = new Intl.NumberFormat(locale);
+  const start = new Date(startInput.valueAsNumber);
+  const end = new Date(endInput.valueAsNumber);
+  const monthCount = getMonthCount(start, end);
+  const totalDays = BigInt((end.getTime() - start.getTime()) / dayMilliseconds + 1);
+  const month = new Date(start.getTime());
+  month.setUTCDate(1);
+
+  for (let index = 0; index < monthCount; index += 1) {
+    let monthEnd = end.getTime();
+    if (index < monthCount - 1) {
+      const nextMonth = new Date(month.getTime());
+      nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1);
+      monthEnd = nextMonth.getTime() - dayMilliseconds;
+    }
+
+    const elapsedDays = BigInt((monthEnd - start.getTime()) / dayMilliseconds + 1);
+    const values = {
+      prospects: divideRoundingUp(forecastValues.prospects * elapsedDays, totalDays),
+      leads: divideRoundingUp(forecastValues.leads * elapsedDays, totalDays),
+      customers: divideRoundingUp(forecastValues.customers * elapsedDays, totalDays),
+    };
+
+    const row = document.createElement("li");
+    row.className = "chart-row";
+    const monthLabel = document.createElement("span");
+    monthLabel.className = "chart-month";
+    monthLabel.textContent = monthFormatter.format(month);
+    const bars = document.createElement("div");
+    bars.className = "chart-bars";
+    bars.setAttribute("aria-hidden", "true");
+    const valueLabel = document.createElement("span");
+    valueLabel.className = "chart-values";
+    valueLabel.textContent = ["prospects", "leads", "customers"]
+      .map((key) => `${text[key]}: ${numberFormatter.format(values[key])}`).join(" · ");
+
+    ["prospects", "leads", "customers"].forEach((key) => {
+      const bar = document.createElement("span");
+      bar.className = `chart-bar chart-bar-${key}`;
+      const width = forecastValues.prospects === 0n ? 0n : values[key] * 10000n / forecastValues.prospects;
+      bar.style.width = `${Number(width) / 100}%`;
+      bars.append(bar);
+    });
+
+    row.append(monthLabel, bars, valueLabel);
+    chartRows.append(row);
+    if (index < monthCount - 1) {
+      month.setUTCMonth(month.getUTCMonth() + 1);
+    }
+  }
 }
 
 function updateForecast() {
@@ -186,6 +280,8 @@ function updateForecast() {
     errorOutput.textContent = error;
     errorOutput.hidden = false;
     results.forEach((result) => { result.textContent = "—"; });
+    forecastValues = null;
+    updateChart();
     return;
   }
 
@@ -198,6 +294,8 @@ function updateForecast() {
   customersOutput.textContent = formatter.format(customers);
   leadsOutput.textContent = formatter.format(leads);
   prospectsOutput.textContent = formatter.format(prospects);
+  forecastValues = { customers, leads, prospects };
+  updateChart();
 }
 
 inputs.forEach((input) => input.addEventListener("input", updateForecast));
