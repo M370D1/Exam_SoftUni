@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plan your sales campaign with LeadPredictor.">
+  <title>LeadPredictor</title>
+</head>
+<body>
+  <header>
+    <h1>LeadPredictor</h1>
+    <p>Estimate the contacts needed to reach your revenue goal.</p>
+  </header>
+
+  <main>
+    <aside aria-labelledby="campaign-settings-heading">
+      <h2 id="campaign-settings-heading">Campaign settings</h2>
+
+      <div>
+        <label for="language">Language</label>
+        <select id="language" name="language">
+          <option value="en">English</option>
+          <option value="bg">Bulgarian</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="currency">Currency</label>
+        <select id="currency" name="currency">
+          <option value="USD">US Dollar (USD)</option>
+          <option value="EUR">Euro (EUR)</option>
+          <option value="BGN">Bulgarian Lev (BGN)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="campaign-start">Campaign start</label>
+        <input id="campaign-start" name="campaign-start" type="date">
+      </div>
+
+      <div>
+        <label for="campaign-end">Campaign end</label>
+        <input id="campaign-end" name="campaign-end" type="date">
+      </div>
+
+      <div>
+        <label for="total-revenue">Total revenue</label>
+        <input id="total-revenue" name="total-revenue" type="number" min="0" step="0.01" value="10000">
+      </div>
+
+      <div>
+        <label for="average-order-value">Average order value</label>
+        <input id="average-order-value" name="average-order-value" type="number" min="0.01" step="0.01" value="1000">
+      </div>
+    </aside>
+
+    <section aria-labelledby="results-heading">
+      <h2 id="results-heading">Campaign forecast</h2>
+      <p>This is a layout preview. Settings, calculations, and the campaign chart will be added in later steps.</p>
+
+      <section aria-labelledby="chart-heading">
+        <h3 id="chart-heading">Monthly forecast</h3>
+        <p>Chart coming soon.</p>
+      </section>
+
+      <section aria-labelledby="summary-heading">
+        <h3 id="summary-heading">Results</h3>
+        <dl>
+          <dt>Prospects</dt>
+          <dd><output id="prospects-result">—</output></dd>
+          <dt>Leads</dt>
+          <dd><output id="leads-result">—</output></dd>
+          <dt>Customers</dt>
+          <dd><output id="customers-result">—</output></dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="response-rates-heading">
+        <h3 id="response-rates-heading">Response rates</h3>
+        <div>
+          <label for="lead-response-rate">Lead response rate</label>
+          <input id="lead-response-rate" name="lead-response-rate" type="range" min="0" max="100" value="40">
+          <output for="lead-response-rate">—</output>
+        </div>
+        <div>
+          <label for="prospect-response-rate">Prospect response rate</label>
+          <input id="prospect-response-rate" name="prospect-response-rate" type="range" min="0" max="100" value="20">
+          <output for="prospect-response-rate">—</output>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
