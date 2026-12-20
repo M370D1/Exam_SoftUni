@@ -20,8 +20,6 @@ const translations = {
     chartMissing: "Choose both dates to see the chart.",
     chartInvalidDates: "Correct the campaign dates to see the chart.",
     chartInvalidForecast: "Correct the calculation inputs to see the chart.",
-    funnelHeading: "Target funnel",
-    funnelDescription: "Target counts relative to the number of prospects.",
     results: "Results",
     prospects: "Prospects",
     leads: "Leads",
@@ -59,8 +57,6 @@ const translations = {
     chartMissing: "Изберете двете дати, за да видите графиката.",
     chartInvalidDates: "Коригирайте датите на кампанията, за да видите графиката.",
     chartInvalidForecast: "Коригирайте входните стойности, за да видите графиката.",
-    funnelHeading: "Фуния на целите",
-    funnelDescription: "Брой цели спрямо броя контакти.",
     results: "Резултати",
     prospects: "Контакти",
     leads: "Потенциални клиенти",
@@ -89,11 +85,6 @@ const dateError = document.getElementById("date-error");
 const campaignPeriod = document.getElementById("campaign-period");
 const chartStatus = document.getElementById("chart-status");
 const chartRows = document.getElementById("chart-rows");
-const funnelItems = ["prospects", "leads", "customers"].map((key) => ({
-  key,
-  bar: document.getElementById(`funnel-${key}-bar`),
-  output: document.getElementById(`funnel-${key}-value`),
-}));
 const revenueInput = document.getElementById("total-revenue");
 const orderValueInput = document.getElementById("average-order-value");
 const leadRateInput = document.getElementById("lead-response-rate");
@@ -181,19 +172,6 @@ function divideRoundingUp(numerator, denominator) {
   return (numerator + denominator - 1n) / denominator;
 }
 
-function barWidth(value, maximum) {
-  return maximum === 0n ? "0%" : `${Number(value * 10000n / maximum) / 100}%`;
-}
-
-function updateFunnel() {
-  const locale = languageInput.value === "bg" ? "bg-BG" : "en-US";
-  const formatter = new Intl.NumberFormat(locale);
-  funnelItems.forEach(({ key, bar, output }) => {
-    bar.style.width = forecastValues ? barWidth(forecastValues[key], forecastValues.prospects) : "0%";
-    output.textContent = forecastValues ? formatter.format(forecastValues[key]) : "—";
-  });
-}
-
 function updateChart() {
   const text = translations[languageInput.value];
   chartRows.replaceChildren();
@@ -255,7 +233,8 @@ function updateChart() {
     ["prospects", "leads", "customers"].forEach((key) => {
       const bar = document.createElement("span");
       bar.className = `chart-bar chart-bar-${key}`;
-      bar.style.width = barWidth(values[key], forecastValues.prospects);
+      const width = forecastValues.prospects === 0n ? 0n : values[key] * 10000n / forecastValues.prospects;
+      bar.style.width = `${Number(width) / 100}%`;
       bars.append(bar);
     });
 
@@ -302,7 +281,6 @@ function updateForecast() {
     errorOutput.hidden = false;
     results.forEach((result) => { result.textContent = "—"; });
     forecastValues = null;
-    updateFunnel();
     updateChart();
     return;
   }
@@ -317,7 +295,6 @@ function updateForecast() {
   leadsOutput.textContent = formatter.format(leads);
   prospectsOutput.textContent = formatter.format(prospects);
   forecastValues = { customers, leads, prospects };
-  updateFunnel();
   updateChart();
 }
 
