@@ -70,6 +70,13 @@ h3 {
   font-size: 0.9rem;
 }
 
+.field-hint {
+  margin-top: 8px;
+  color: #b0bfd1;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
 [aria-invalid="true"] {
   outline: 2px solid #ffaaa3;
   outline-offset: 2px;

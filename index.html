@@ -11,76 +11,79 @@
 <body>
   <header class="site-header">
     <h1>LeadPredictor</h1>
-    <p>Estimate the contacts needed to reach your revenue goal.</p>
+    <p data-i18n="subtitle">Estimate the contacts needed to reach your revenue goal.</p>
   </header>
 
   <main class="dashboard">
     <aside class="settings panel" aria-labelledby="campaign-settings-heading">
-      <h2 id="campaign-settings-heading">Campaign settings</h2>
+      <h2 id="campaign-settings-heading" data-i18n="settings">Campaign settings</h2>
 
       <div>
-        <label for="language">Language</label>
+        <label for="language" data-i18n="language">Language</label>
         <select id="language" name="language">
           <option value="en">English</option>
-          <option value="bg">Bulgarian</option>
+          <option value="bg">Български</option>
         </select>
       </div>
 
       <div>
-        <label for="currency">Currency</label>
-        <select id="currency" name="currency">
-          <option value="USD">US Dollar (USD)</option>
-          <option value="EUR">Euro (EUR)</option>
-          <option value="BGN">Bulgarian Lev (BGN)</option>
+        <label for="currency" data-i18n="currency">Currency</label>
+        <select id="currency" name="currency" aria-describedby="currency-hint">
+          <option value="USD" data-i18n="usd">US Dollar (USD)</option>
+          <option value="EUR" data-i18n="eur">Euro (EUR)</option>
+          <option value="BGN" data-i18n="bgn">Bulgarian Lev (BGN)</option>
         </select>
+        <p id="currency-hint" class="field-hint" data-i18n="currencyHint">Changing currency does not convert the amounts.</p>
       </div>
 
       <div>
-        <label for="campaign-start">Campaign start</label>
-        <input id="campaign-start" name="campaign-start" type="date">
+        <label for="campaign-start" data-i18n="campaignStart">Campaign start</label>
+        <input id="campaign-start" name="campaign-start" type="date" aria-describedby="date-error campaign-period">
       </div>
 
       <div>
-        <label for="campaign-end">Campaign end</label>
-        <input id="campaign-end" name="campaign-end" type="date">
+        <label for="campaign-end" data-i18n="campaignEnd">Campaign end</label>
+        <input id="campaign-end" name="campaign-end" type="date" aria-describedby="date-error campaign-period">
+        <p id="date-error" class="calculation-error" role="alert" hidden></p>
+        <p id="campaign-period" class="field-hint" aria-live="polite"></p>
       </div>
 
       <div>
-        <label for="total-revenue">Total revenue</label>
+        <label for="total-revenue"><span data-i18n="totalRevenue">Total revenue</span> (<span class="currency-code">USD</span>)</label>
         <input id="total-revenue" name="total-revenue" type="number" min="0" step="0.01" value="10000" required aria-describedby="calculation-error">
       </div>
 
       <div>
-        <label for="average-order-value">Average order value</label>
+        <label for="average-order-value"><span data-i18n="averageOrder">Average order value</span> (<span class="currency-code">USD</span>)</label>
         <input id="average-order-value" name="average-order-value" type="number" min="0.01" step="0.01" value="1000" required aria-describedby="calculation-error">
       </div>
     </aside>
 
     <section class="forecast" aria-labelledby="results-heading">
-      <h2 id="results-heading">Campaign forecast</h2>
-      <p class="preview-notice">Language, currency, campaign dates, and the chart will be added in later steps.</p>
+      <h2 id="results-heading" data-i18n="forecast">Campaign forecast</h2>
+      <p class="preview-notice" data-i18n="chartNotice">The campaign chart will be added in a later step.</p>
       <p id="calculation-error" class="calculation-error" role="alert" hidden></p>
       <noscript><p class="calculation-error">Enable JavaScript to calculate the forecast.</p></noscript>
 
       <div class="forecast-overview panel">
         <section class="chart" aria-labelledby="chart-heading">
-          <h3 id="chart-heading">Monthly forecast</h3>
-          <p>Chart coming soon.</p>
+          <h3 id="chart-heading" data-i18n="monthlyForecast">Monthly forecast</h3>
+          <p data-i18n="chartSoon">Chart coming soon.</p>
         </section>
 
         <section class="summary" aria-labelledby="summary-heading">
-          <h3 id="summary-heading">Results</h3>
+          <h3 id="summary-heading" data-i18n="results">Results</h3>
           <dl>
             <div class="summary-card">
-              <dt>Prospects</dt>
+              <dt data-i18n="prospects">Prospects</dt>
               <dd><output id="prospects-result">—</output></dd>
             </div>
             <div class="summary-card">
-              <dt>Leads</dt>
+              <dt data-i18n="leads">Leads</dt>
               <dd><output id="leads-result">—</output></dd>
             </div>
             <div class="summary-card">
-              <dt>Customers</dt>
+              <dt data-i18n="customers">Customers</dt>
               <dd><output id="customers-result">—</output></dd>
             </div>
           </dl>
@@ -88,14 +91,14 @@
       </div>
 
       <section class="response-rates panel" aria-labelledby="response-rates-heading">
-        <h3 id="response-rates-heading">Response rates</h3>
+        <h3 id="response-rates-heading" data-i18n="responseRates">Response rates</h3>
         <div>
-          <label for="lead-response-rate">Lead response rate</label>
+          <label for="lead-response-rate" data-i18n="leadRate">Lead response rate</label>
           <input id="lead-response-rate" name="lead-response-rate" type="range" min="0" max="100" value="40" aria-describedby="calculation-error">
           <output id="lead-rate-output" for="lead-response-rate">40%</output>
         </div>
         <div>
-          <label for="prospect-response-rate">Prospect response rate</label>
+          <label for="prospect-response-rate" data-i18n="prospectRate">Prospect response rate</label>
           <input id="prospect-response-rate" name="prospect-response-rate" type="range" min="0" max="100" value="20" aria-describedby="calculation-error">
           <output id="prospect-rate-output" for="prospect-response-rate">20%</output>
         </div>
