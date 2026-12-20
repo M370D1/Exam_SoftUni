@@ -27,8 +27,8 @@ const translations = {
     responseRates: "Response rates",
     leadRate: "Lead response rate",
     prospectRate: "Prospect response rate",
-    revenueError: "Enter a non-negative revenue in decimal notation with up to two decimal places.",
-    orderError: "Enter a positive average order value in decimal notation with up to two decimal places.",
+    revenueError: "Enter a non-negative revenue with up to two decimal places, using a dot or comma.",
+    orderError: "Enter a positive average order value with up to two decimal places, using a dot or comma.",
     leadRateError: "Lead response rate must be greater than zero.",
     prospectRateError: "Prospect response rate must be greater than zero.",
     dateHint: "Choose both dates to set the campaign period.",
@@ -64,8 +64,8 @@ const translations = {
     responseRates: "Проценти на отговорите",
     leadRate: "Процент на отговорите от потенциални клиенти",
     prospectRate: "Процент на отговорите от контакти",
-    revenueError: "Въведете неотрицателен оборот в десетичен формат с до два знака след запетаята.",
-    orderError: "Въведете положителна средна поръчка в десетичен формат с до два знака след запетаята.",
+    revenueError: "Въведете неотрицателен оборот с до два десетични знака, разделени с точка или запетая.",
+    orderError: "Въведете положителна средна поръчка с до два десетични знака, разделени с точка или запетая.",
     leadRateError: "Процентът на отговорите от потенциални клиенти трябва да е над нула.",
     prospectRateError: "Процентът на отговорите от контакти трябва да е над нула.",
     dateHint: "Изберете начална и крайна дата на кампанията.",
@@ -160,7 +160,7 @@ function updateSettings() {
 }
 
 function parseAmount(input) {
-  const match = input.value.match(/^(\d*)(?:\.(\d{1,2}))?$/);
+  const match = input.value.match(/^(\d*)(?:[.,](\d{1,2}))?$/);
   if (!match || !input.validity.valid) {
     return null;
   }
