@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Plan your sales campaign with LeadPredictor.">
   <title>LeadPredictor</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <h1>LeadPredictor</h1>
     <p>Estimate the contacts needed to reach your revenue goal.</p>
   </header>
 
-  <main>
-    <aside aria-labelledby="campaign-settings-heading">
+  <main class="dashboard">
+    <aside class="settings panel" aria-labelledby="campaign-settings-heading">
       <h2 id="campaign-settings-heading">Campaign settings</h2>
 
       <div>
@@ -54,28 +55,36 @@
       </div>
     </aside>
 
-    <section aria-labelledby="results-heading">
+    <section class="forecast" aria-labelledby="results-heading">
       <h2 id="results-heading">Campaign forecast</h2>
-      <p>This is a layout preview. Settings, calculations, and the campaign chart will be added in later steps.</p>
+      <p class="preview-notice">This is a layout preview. Settings, calculations, and the campaign chart will be added in later steps.</p>
 
-      <section aria-labelledby="chart-heading">
-        <h3 id="chart-heading">Monthly forecast</h3>
-        <p>Chart coming soon.</p>
-      </section>
+      <div class="forecast-overview panel">
+        <section class="chart" aria-labelledby="chart-heading">
+          <h3 id="chart-heading">Monthly forecast</h3>
+          <p>Chart coming soon.</p>
+        </section>
 
-      <section aria-labelledby="summary-heading">
-        <h3 id="summary-heading">Results</h3>
-        <dl>
-          <dt>Prospects</dt>
-          <dd><output id="prospects-result">—</output></dd>
-          <dt>Leads</dt>
-          <dd><output id="leads-result">—</output></dd>
-          <dt>Customers</dt>
-          <dd><output id="customers-result">—</output></dd>
-        </dl>
-      </section>
+        <section class="summary" aria-labelledby="summary-heading">
+          <h3 id="summary-heading">Results</h3>
+          <dl>
+            <div class="summary-card">
+              <dt>Prospects</dt>
+              <dd><output id="prospects-result">—</output></dd>
+            </div>
+            <div class="summary-card">
+              <dt>Leads</dt>
+              <dd><output id="leads-result">—</output></dd>
+            </div>
+            <div class="summary-card">
+              <dt>Customers</dt>
+              <dd><output id="customers-result">—</output></dd>
+            </div>
+          </dl>
+        </section>
+      </div>
 
-      <section aria-labelledby="response-rates-heading">
+      <section class="response-rates panel" aria-labelledby="response-rates-heading">
         <h3 id="response-rates-heading">Response rates</h3>
         <div>
           <label for="lead-response-rate">Lead response rate</label>
