@@ -96,6 +96,25 @@
         </section>
       </div>
 
+      <section class="funnel panel" aria-labelledby="funnel-heading">
+        <h3 id="funnel-heading" data-i18n="funnelHeading">Target funnel</h3>
+        <p class="field-hint" data-i18n="funnelDescription">Target counts relative to the number of prospects.</p>
+        <ul class="funnel-items">
+          <li>
+            <div class="funnel-label"><span data-i18n="prospects">Prospects</span><output id="funnel-prospects-value">—</output></div>
+            <div class="funnel-track" aria-hidden="true"><div id="funnel-prospects-bar" class="funnel-bar funnel-prospects"></div></div>
+          </li>
+          <li>
+            <div class="funnel-label"><span data-i18n="leads">Leads</span><output id="funnel-leads-value">—</output></div>
+            <div class="funnel-track" aria-hidden="true"><div id="funnel-leads-bar" class="funnel-bar funnel-leads"></div></div>
+          </li>
+          <li>
+            <div class="funnel-label"><span data-i18n="customers">Customers</span><output id="funnel-customers-value">—</output></div>
+            <div class="funnel-track" aria-hidden="true"><div id="funnel-customers-bar" class="funnel-bar funnel-customers"></div></div>
+          </li>
+        </ul>
+      </section>
+
       <section class="response-rates panel" aria-labelledby="response-rates-heading">
         <h3 id="response-rates-heading" data-i18n="responseRates">Response rates</h3>
         <div>

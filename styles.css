@@ -280,6 +280,53 @@ input:not([type="range"]) {
   overflow-wrap: anywhere;
 }
 
+.funnel {
+  margin-top: 20px;
+  padding: 22px 24px;
+}
+
+.funnel-items {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  margin: 18px 0 0;
+  list-style: none;
+}
+
+.funnel-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.funnel-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #39495e;
+}
+
+.funnel-bar {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.funnel-prospects {
+  background: #55b5f2;
+}
+
+.funnel-leads {
+  background: #b393f5;
+}
+
+.funnel-customers {
+  background: #69d6a4;
+}
+
 .response-rates {
   display: grid;
   gap: 20px;
